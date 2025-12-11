@@ -1,0 +1,56 @@
+1- Usei os arquivos originais (pubmed-original.bib e exportScopus.bib)
+2- Rodei o systematic-mapping-filter.py 
+3- Gerou o eeg.csv e o eeg-filtered.bib
+4- Rodei o bib-to-csv.py com o .bib
+5- Para o exportScopuseeg.filtered.bib eu usei:
+            campos = [
+                    'ID', 'title', 'author', 'year', 'journal', 'doi', 'abstract',
+                    'keywords', 'affiliations', 'publisher', 'url'
+            ]
+            linha = {
+                'ID': entry.get('ID', entry.get('id', entry.get('plain_ID', entry.get('plain_id', '')))),
+                'title': entry.get('title', entry.get('plain_title', '')),
+                'author': entry.get('author', entry.get('plain_author', '')),
+                'year': entry.get('year', entry.get('plain_year', '')),
+                'journal': entry.get('journal', entry.get('plain_journal', '')),
+                'doi': entry.get('doi', entry.get('plain_doi', '')),
+                'abstract': entry.get('abstract', entry.get('plain_abstract', '')),
+                'keywords': entry.get('keywords', entry.get('plain_keywords', entry.get('author_keywords', entry.get('plain_author_keywords', '')))),
+                'affiliations': entry.get('affiliations', entry.get('plain_affiliations', '')),
+                'publisher': entry.get('publisher', entry.get('plain_publisher', '')),
+                'url': entry.get('url', entry.get('plain_url', ''))
+            }    
+            bib_to_csv("exportScopuseeg.filtered.bib", "exportScopuseeg.filtered.csv")
+6- Para o pubmed-originaleeg.filtered.bib eu usei:
+            campos = ['ID', 'title', 'author', 'year', 'journal', 'doi', 'abstract']
+            linha = {
+                'ID': entry.get('ID', entry.get('id', entry.get('plain_ID', entry.get('plain_id', '')))),
+                'title': entry.get('title', entry.get('plain_title', '')),
+                'author': entry.get('author', entry.get('plain_author', '')),
+                'year': entry.get('year', entry.get('plain_year', '')),
+                'journal': entry.get('journal', entry.get('plain_journal', '')),
+                'doi': entry.get('doi', entry.get('plain_doi', '')),
+                'abstract': entry.get('abstract', entry.get('plain_abstract', '')),
+            }
+            bib_to_csv("pubmed-originaleeg.filtered.bib", "pubmed-originaleeg.filtered.csv")
+7- Com isso foi gerado o pubmed-originaleeg.filtered.csv e exportScopuseeg.filtered.csv   
+8- Utilizei o filter-by0data.py para filtrar por data e filtrei com esse comando:
+            python .\filter-by-data.py .\exportScopuseeg.filtered.csv 2022 2025 year
+9- Com isso foi gerado o .filtered_data.csv
+10- Rodei o remove-duplicates.py com o scopus assim: 
+    remove_duplicates(
+        "exportScopuseeg.filtered_data.csv",
+        "exportScopuseeg.filtered_sem_duplicatas.csv",
+        "exportScopuseeg.filtered_duplicadas.csv"
+    )
+11- E com o pubmed assim: 
+    remove_duplicates(
+        "pubmed-originaleeg.filtered_data.csv",
+        "pubmed-originaleeg.filtered_sem_duplicatas.csv",
+        "pubmed-originaleeg.filtered_duplicadas.csv"
+    )
+12- Rodei o remove_some_words.py com o filtered_sem_duplicatas.csv
+13- Gerou o .filtered_sem_duplicatas_excluded_filtered.csv
+14- Rodei o arquivo merge-csv.py para juntar ambos os dados filtrados
+15- Para eliminar os arquivos duplicados que possam ter nas bases de dados eu utilizei o remove-duplicates-combined.py usando o title para fazer a filtragem
+16- Com isso cheguei a csv_combinado_sem_duplicadas.csv com 4950 artigos
